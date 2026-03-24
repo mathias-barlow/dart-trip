@@ -1,0 +1,14 @@
+.header {
+  background-color: #0f0f1a;
+  border-bottom: 1px solid #2a2a4a;
+  padding: 0.75rem 1.5rem;
+  flex-shrink: 0;
+}
+
+.header__title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}

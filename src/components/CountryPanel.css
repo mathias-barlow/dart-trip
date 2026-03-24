@@ -1,0 +1,239 @@
+/* ── Panel shell ─────────────────────────────────────────────── */
+.country-panel {
+  position: fixed;
+  top: 4.5rem;
+  right: 1.25rem;
+  width: 340px;
+  max-height: calc(100dvh - 6rem);
+
+  /* Panel is the scroll container — simpler than nested flex */
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+
+  background: rgba(8, 8, 22, 0.88);
+  backdrop-filter: blur(28px) saturate(1.6);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  transform: translateX(calc(100% + 2rem));
+  transition: transform 0.52s cubic-bezier(0.32, 0.72, 0, 1);
+  z-index: 200;
+}
+
+.country-panel--open {
+  transform: translateX(0);
+}
+
+/* ── Sticky header with close button ────────────────────────── */
+.panel-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.65rem 0.75rem 0;
+  /* Subtle bg so close button stays readable when scrolled */
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 8, 22, 0.95) 60%,
+    transparent
+  );
+  border-radius: 16px 16px 0 0;
+  pointer-events: none; /* let clicks through except the button */
+}
+
+/* ── Close button ────────────────────────────────────────────── */
+.panel-close {
+  pointer-events: all;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.panel-close:hover {
+  background: rgba(255, 107, 53, 0.35);
+  color: #ff6b35;
+}
+
+/* ── Panel body (regular block flow) ────────────────────────── */
+.panel-body {
+  padding-bottom: 1.25rem;
+  /* Overlap header slightly so flag appears behind sticky gradient */
+  margin-top: -0.75rem;
+}
+
+/* ── Flag ────────────────────────────────────────────────────── */
+.panel-flag-wrap {
+  padding: 0 1.25rem 0;
+  animation: panelItemIn 0.45s ease both;
+}
+
+.panel-flag {
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  display: block;
+}
+
+/* ── Country names ───────────────────────────────────────────── */
+.panel-names {
+  padding: 0.85rem 1.25rem 0.5rem;
+  animation: panelItemIn 0.45s ease both;
+}
+
+.panel-name-primary {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin: 0 0 0.2rem;
+}
+
+.panel-name-official {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.42);
+  margin: 0;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* ── Info items ──────────────────────────────────────────────── */
+.panel-items {
+  list-style: none;
+  padding: 0.4rem 0 0;
+  margin: 0;
+}
+
+.panel-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.55rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  animation: panelItemIn 0.4s ease both;
+}
+
+.panel-item__icon {
+  font-size: 0.95rem;
+  width: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  line-height: 1.4;
+}
+
+.panel-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.panel-item__label {
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: rgba(255, 255, 255, 0.36);
+  font-weight: 600;
+}
+
+.panel-item__value {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* ── Entrance animation ──────────────────────────────────────── */
+@keyframes panelItemIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Skeleton loader ─────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.11) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: 6px;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+.panel-skeleton {
+  padding: 0 0 0;
+}
+
+.skeleton--flag {
+  display: block;
+  margin: 0 1.25rem;
+  height: 130px;
+  border-radius: 10px;
+}
+
+.panel-skeleton__header {
+  padding: 0.85rem 1.25rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.skeleton--title    { height: 22px; width: 70%; }
+.skeleton--subtitle { height: 12px; width: 48%; }
+
+.panel-skeleton__row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.skeleton--icon { width: 20px; height: 18px; flex-shrink: 0; border-radius: 4px; }
+.skeleton--text { height: 14px; flex: 1; max-width: 200px; }
+
+/* ── Error state ─────────────────────────────────────────────── */
+.panel-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.panel-error__icon { font-size: 2rem; }
+
+.panel-error p {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+  margin: 0;
+}

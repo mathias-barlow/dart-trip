@@ -1,0 +1,152 @@
+/* ── Section wrapper ─────────────────────────────────────────── */
+.slack-section {
+  padding: 0.75rem 1.25rem 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  animation: panelItemIn 0.45s ease both;
+  animation-delay: 0.55s;
+}
+
+.slack-section__title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: rgba(255, 255, 255, 0.42);
+  font-weight: 600;
+}
+
+/* ── Slack-style bubble ──────────────────────────────────────── */
+.slack-bubble {
+  display: flex;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.slack-bubble__sidebar {
+  width: 4px;
+  flex-shrink: 0;
+  background: #4a154b; /* Slack purple */
+}
+
+.slack-bubble__content {
+  flex: 1;
+  padding: 0.6rem 0.75rem 0.65rem;
+  min-width: 0;
+}
+
+.slack-bubble__header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.3rem;
+}
+
+.slack-bubble__avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #ff6b35;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.slack-bubble__author {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1d1c1d;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.slack-bubble__time {
+  font-size: 0.68rem;
+  color: #616061;
+}
+
+.slack-bubble__text {
+  font-size: 0.82rem;
+  color: #1d1c1d;
+  line-height: 1.45;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 1.2em;
+}
+
+/* ── Skeleton inside bubble ──────────────────────────────────── */
+.slack-bubble__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 2px 0;
+}
+
+.slack-skeleton-line {
+  height: 11px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.06) 25%,
+    rgba(0, 0, 0, 0.12) 50%,
+    rgba(0, 0, 0, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: slackShimmer 1.4s infinite;
+}
+
+.slack-skeleton-line--long   { width: 92%; }
+.slack-skeleton-line--medium { width: 74%; }
+.slack-skeleton-line--short  { width: 48%; }
+
+@keyframes slackShimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* ── Action buttons ──────────────────────────────────────────── */
+.slack-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.slack-btn {
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+  white-space: nowrap;
+}
+
+.slack-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.slack-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.slack-btn--send:hover:not(:disabled) {
+  background: rgba(74, 21, 75, 0.55);
+  border-color: rgba(74, 21, 75, 0.7);
+}

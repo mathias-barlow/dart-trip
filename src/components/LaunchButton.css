@@ -1,0 +1,31 @@
+.launch-button {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.75rem 2.25rem;
+  border-radius: 50px;
+  border: none;
+  background: #ff6b35;
+  color: #ffffff;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+  transition: background 200ms ease, transform 120ms ease, opacity 200ms ease, box-shadow 200ms ease;
+  box-shadow: 0 4px 20px rgba(255, 107, 53, 0.35);
+}
+
+.launch-button:hover:not(:disabled) {
+  background: #ff8255;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(255, 107, 53, 0.5);
+}
+
+.launch-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 12px rgba(255, 107, 53, 0.3);
+}
+
+.launch-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}

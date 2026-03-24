@@ -1,0 +1,26 @@
+.country-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 1rem;
+}
+
+.country-name__text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ff6b35;
+  letter-spacing: -0.03em;
+  animation: nameAppear 0.55s cubic-bezier(0.2, 0, 0.2, 1) both;
+}
+
+@keyframes nameAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
